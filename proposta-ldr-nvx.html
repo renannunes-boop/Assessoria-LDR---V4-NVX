@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial · V4 Wendling & Co — Assessoria & LDR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --red:#E8001D;
+    --red-dark:#A8001A;
+    --red-glow:rgba(232,0,29,0.15);
+    --black:#0A0A0A;
+    --surface:#111111;
+    --surface2:#181818;
+    --surface3:#1F1F1F;
+    --border:rgba(255,255,255,0.07);
+    --border2:rgba(255,255,255,0.12);
+    --text:#F5F5F5;
+    --text-muted:rgba(245,245,245,0.5);
+    --text-dim:rgba(245,245,245,0.28);
+    --font-display:'Bebas Neue',sans-serif;
+    --font-body:'DM Sans',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:rgba(10,10,10,0.85)}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.4rem;letter-spacing:0.02em;color:var(--text)}
+  .nav-logo .v4-badge{background:var(--red);color:#fff;padding:2px 8px;font-size:0.85rem;letter-spacing:0.05em;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+  .nav-right{display:flex;align-items:center;gap:1rem}
+  .nav-tag{font-size:0.75rem;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase}
+  .btn-nav{background:var(--red);color:#fff;padding:0.45rem 1.2rem;font-family:var(--font-body);font-size:0.82rem;font-weight:600;letter-spacing:0.04em;border:none;cursor:pointer;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s}
+  .btn-nav:hover{background:var(--red-dark)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 5% 5rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(232,0,29,0.12) 0%,transparent 70%)}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-bottom:2rem;border:1px solid rgba(232,0,29,0.3);padding:0.4rem 1rem}
+  .hero-title{font-family:var(--font-display);font-size:clamp(4rem,10vw,9rem);line-height:0.92;letter-spacing:0.01em;margin-bottom:1.5rem}
+  .hero-title em{color:var(--red);font-style:normal}
+  .hero-sub{font-size:1.1rem;color:var(--text-muted);max-width:560px;margin:0 auto 3rem;line-height:1.7}
+  .hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--red);color:#fff;padding:0.85rem 2.2rem;font-weight:700;font-size:0.9rem;letter-spacing:0.04em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background 0.2s,transform 0.15s}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--text);padding:0.85rem 2.2rem;font-weight:600;font-size:0.9rem;letter-spacing:0.04em;text-transform:uppercase;border:1px solid var(--border2);cursor:pointer;text-decoration:none;transition:border-color 0.2s,color 0.2s}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+  .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-dim);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollPulse 2s ease infinite}
+  @keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+  /* SECTION */
+  section{padding:7rem 5%}
+  .section-tag{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:block}
+  .section-title{font-family:var(--font-display);font-size:clamp(2.8rem,5vw,5rem);line-height:0.95;margin-bottom:1.5rem}
+  .section-title em{color:var(--red);font-style:normal}
+  .section-sub{font-size:1.05rem;color:var(--text-muted);max-width:600px;line-height:1.8}
+
+  /* CENÁRIO — DOIS BLOCOS */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:4rem}
+  .two-col-card{background:var(--surface);padding:3rem 2.5rem}
+  .two-col-card .label{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:block}
+  .two-col-card h3{font-family:var(--font-display);font-size:2rem;line-height:1;margin-bottom:1rem}
+  .two-col-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.75}
+
+  /* PROBLEMA */
+  .problem-section{background:var(--surface)}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:4rem}
+  .problem-card{background:var(--surface2);padding:2.5rem 2rem;position:relative;overflow:hidden}
+  .problem-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);opacity:0.4}
+  .problem-icon{font-size:2rem;margin-bottom:1.2rem;display:block}
+  .problem-card h3{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.02em;margin-bottom:0.7rem;line-height:1.1}
+  .problem-card p{font-size:0.85rem;color:var(--text-muted);line-height:1.7}
+
+  /* SOLUÇÃO — LDR */
+  .ldr-hero{margin-top:4rem;background:var(--surface);border:1px solid var(--border2);padding:4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .ldr-number{font-family:var(--font-display);line-height:1}
+  .ldr-number .big{font-size:7rem;color:var(--red);display:block}
+  .ldr-number .unit{font-size:1.6rem;color:var(--text-muted)}
+  .ldr-info h3{font-family:var(--font-display);font-size:2.4rem;letter-spacing:0.02em;margin-bottom:1rem;line-height:1.05}
+  .ldr-info p{font-size:0.92rem;color:var(--text-muted);line-height:1.75}
+  .ldr-breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:1px}
+  .ldr-stat{background:var(--surface2);padding:1.8rem 2rem}
+  .ldr-stat .val{font-family:var(--font-display);font-size:2.4rem;color:var(--red);display:block;line-height:1}
+  .ldr-stat .desc{font-size:0.75rem;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
+
+  /* ASSESSORIA */
+  .assess-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:4rem}
+  .assess-card{background:var(--surface);padding:2.8rem 2.5rem;display:flex;gap:1.5rem;align-items:flex-start;transition:background 0.3s}
+  .assess-card:hover{background:var(--surface2)}
+  .assess-num{font-family:var(--font-display);font-size:3.5rem;color:rgba(232,0,29,0.15);line-height:1;flex-shrink:0;width:60px}
+  .assess-content h3{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.02em;margin-bottom:0.6rem;line-height:1.1}
+  .assess-content p{font-size:0.87rem;color:var(--text-muted);line-height:1.7}
+
+  /* NARRATIVA / SPIN */
+  .narrative-section{background:var(--surface)}
+  .quote-block{margin-top:4rem;padding:3.5rem 4rem;background:var(--surface2);border-left:3px solid var(--red);position:relative}
+  .quote-block::before{content:'"';font-family:var(--font-display);font-size:8rem;color:rgba(232,0,29,0.08);position:absolute;top:-1rem;left:2rem;line-height:1}
+  .quote-text{font-size:1.35rem;font-style:italic;color:var(--text);line-height:1.7;position:relative;z-index:1;max-width:760px}
+  .quote-text strong{color:var(--red);font-style:normal}
+  .quote-attr{margin-top:1.5rem;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim)}
+  .spin-list{margin-top:4rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+  .spin-item{background:var(--surface2);padding:2.2rem 2.5rem;display:flex;gap:1.2rem;align-items:flex-start}
+  .spin-label{font-family:var(--font-display);font-size:0.85rem;letter-spacing:0.1em;color:var(--red);flex-shrink:0;width:120px;padding-top:2px}
+  .spin-text{font-size:0.87rem;color:var(--text-muted);line-height:1.7}
+
+  /* SINERGIA */
+  .synergy-block{margin-top:4rem;padding:4rem;background:var(--surface);border:1px solid var(--border2);text-align:center}
+  .synergy-formula{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,5rem);color:var(--text);line-height:1;margin:2rem 0}
+  .synergy-formula em{color:var(--red);font-style:normal}
+  .synergy-formula span{color:var(--text-dim)}
+  .synergy-sub{font-size:0.95rem;color:var(--text-muted);max-width:560px;margin:0 auto;line-height:1.75}
+
+  /* CTA FINAL */
+  .cta-final{padding:10rem 5%;text-align:center;position:relative;overflow:hidden}
+  .cta-final::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(232,0,29,0.1) 0%,transparent 70%)}
+  .valid-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,0,29,0.08);border:1px solid rgba(232,0,29,0.25);padding:0.4rem 1rem;font-size:0.75rem;color:var(--text-muted);letter-spacing:0.06em;margin-bottom:3rem}
+  .valid-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .contact-info{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border);display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+  .contact-item{text-align:center}
+  .contact-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+  .contact-val{font-size:0.95rem;color:var(--text)}
+
+  /* FOOTER */
+  footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .footer-logo{font-family:var(--font-display);font-size:1.2rem;color:var(--text-muted)}
+  .footer-note{font-size:0.75rem;color:var(--text-dim)}
+
+  @media(max-width:768px){
+    .two-col,.problem-grid,.assess-grid,.spin-list{grid-template-columns:1fr}
+    .ldr-hero{grid-template-columns:1fr}
+    .ldr-breakdown{grid-template-columns:1fr 1fr}
+    .quote-block{padding:2.5rem 2rem}
+    .synergy-block{padding:2.5rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="v4-badge">V4</span>
+    Wendling & Co.
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Proposta Comercial · 2026</span>
+    <a href="https://wa.me/5512996837152" class="btn-nav">Falar com a equipe</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div style="position:relative;z-index:1;max-width:900px">
+    <div class="hero-eyebrow">
+      <span>Assessoria Comercial + Inteligência em Prospecção</span>
+    </div>
+    <h1 class="hero-title">Vendas<br><em>cirúrgicas.</em></h1>
+    <p class="hero-sub">Você já sabe exatamente quem compra de você. Agora é hora de ir buscar essas pessoas — de forma proativa, inteligente e rentável.</p>
+    <div class="hero-ctas">
+      <a href="#solucao" class="btn-primary">Ver a solução</a>
+      <a href="#assessoria" class="btn-ghost">Como funciona</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- CENÁRIO -->
+<section id="cenario">
+  <span class="section-tag">01 · O cenário atual</span>
+  <h2 class="section-title">Da estruturação<br>para a <em>tração</em></h2>
+  <p class="section-sub">Na fase de consultoria, fizemos o diagnóstico completo e desenhamos todo o planejamento de marketing e vendas. O grande marco foi a definição exata do ICP.</p>
+
+  <div class="two-col">
+    <div class="two-col-card">
+      <span class="label">O que já foi feito</span>
+      <h3>ICP definido com precisão</h3>
+      <p>Já sabemos exatamente quem tem a "dor" que a sua solução resolve e quem tem o dinheiro para pagar por ela. Esse é o ativo mais valioso que construímos juntos até agora.</p>
+    </div>
+    <div class="two-col-card" style="background:var(--surface2);border-left:3px solid var(--red)">
+      <span class="label">O próximo passo</span>
+      <h3>Atacar o ICP de forma cirúrgica</h3>
+      <p>Não é hora de gastar rios de dinheiro em mídia digital de forma precipitada. É hora de prospectar com precisão — de maneira proativa e rentável — antes de escalar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problem-section">
+  <span class="section-tag">02 · O desafio</span>
+  <h2 class="section-title">Por que a prospecção<br>fria <em>falha?</em></h2>
+  <p class="section-sub">Colocar o seu time comercial para prospectar do zero é um desperdício do talento deles. Veja o que acontece quando isso não é estruturado corretamente.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <span class="problem-icon">⏳</span>
+      <h3>Tempo desperdiçado</h3>
+      <p>A construção de listas é um trabalho extremamente manual, minucioso e investigativo. Quando um vendedor faz isso, ele perde horas que deveriam ser usadas para fechar negócios.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">🎯</span>
+      <h3>Fora do ICP</h3>
+      <p>Sem pesquisa detalhada, o vendedor acaba ligando para empresas que parecem ter o tamanho certo, mas não se enquadram no perfil ideal. Esforço sem retorno.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">📉</span>
+      <h3>Time frustrado</h3>
+      <p>O resultado é previsível: frustração do time, tempo perdido e metas não batidas. Seu time comercial precisa focar no que faz de melhor — vender e fechar negócios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO LDR -->
+<section id="solucao">
+  <span class="section-tag">03 · A solução</span>
+  <h2 class="section-title">Inteligência de dados<br>com o <em>LDR V4</em></h2>
+  <p class="section-sub">Estamos alocando um profissional dedicado de LDR da V4 Company para a sua operação. Ele será o "franco-atirador" dos dados.</p>
+
+  <div class="ldr-hero">
+    <div>
+      <div class="ldr-number">
+        <span class="big">500</span>
+        <span class="unit">leads qualificados / semana</span>
+      </div>
+    </div>
+    <div class="ldr-info">
+      <h3>Não são contatos genéricos</h3>
+      <p>Utilizando o ICP que já mapeamos, o LDR fará uma varredura minuciosa e manual no mercado para encontrar as empresas exatas que precisam da sua solução. Empresas filtradas a dedo para garantir que o seu time comercial só converse com quem tem real potencial de compra.</p>
+    </div>
+  </div>
+
+  <div class="ldr-breakdown">
+    <div class="ldr-stat">
+      <span class="val">500</span>
+      <span class="desc">Leads qualificados por semana</span>
+    </div>
+    <div class="ldr-stat">
+      <span class="val">2.000</span>
+      <span class="desc">Leads qualificados por mês</span>
+    </div>
+    <div class="ldr-stat">
+      <span class="val">100%</span>
+      <span class="desc">Dentro do ICP mapeado</span>
+    </div>
+    <div class="ldr-stat">
+      <span class="val">0</span>
+      <span class="desc">Horas do seu time perdidas em pesquisa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSORIA -->
+<section id="assessoria" style="background:var(--surface)">
+  <span class="section-tag">04 · A assessoria estratégica</span>
+  <h2 class="section-title">Garantindo a<br><em>conversão</em></h2>
+  <p class="section-sub">Entregar a lista perfeita é apenas metade do caminho. A outra metade é garantir que esses leads se transformem em receita. Por isso, a proposta inclui assessoria comercial direta conduzida por mim, Renan — Coordenador de Receitas da V4 Company.</p>
+
+  <div class="assess-grid">
+    <div class="assess-card">
+      <div class="assess-num">01</div>
+      <div class="assess-content">
+        <h3>Análise de Métricas</h3>
+        <p>Onde está o gargalo? Na taxa de conexão? Na taxa de agendamento? Identificamos o ponto exato onde os leads param de avançar e agimos sobre ele.</p>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-num">02</div>
+      <div class="assess-content">
+        <h3>Refinamento de Abordagem</h3>
+        <p>O pitch de vendas está adequado? O script de ligação está funcionando? Refinamos a comunicação até o time converter mais com o mesmo esforço.</p>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-num">03</div>
+      <div class="assess-content">
+        <h3>Inteligência de Canal</h3>
+        <p>O melhor caminho é a ligação fria? É uma abordagem via WhatsApp? É o Social Selling pelo LinkedIn? Em que momento devemos fazer o follow-up?</p>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-num">04</div>
+      <div class="assess-content">
+        <h3>Lado a lado com o time</h3>
+        <p>Não vamos apenas jogar a lista no colo do seu time e ir embora. Estaremos junto com vocês, analisando os resultados e intervindo estrategicamente sempre que necessário.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NARRATIVA / SPIN -->
+<section class="narrative-section">
+  <span class="section-tag">05 · O que isso impacta no seu time?</span>
+
+  <div class="quote-block">
+    <p class="quote-text">
+      Se o seu time hoje parasse de perder tempo procurando contatos na internet e recebesse
+      <strong>500 empresas no perfil ideal por semana</strong>,
+      qual seria o impacto nas suas vendas?
+    </p>
+  </div>
+
+  <div class="spin-list">
+    <div class="spin-item">
+      <span class="spin-text">Vendedores frustrados perdendo horas pesquisando contatos em vez de negociar e fechar — um desperdício silencioso que corrói o resultado do time todos os dias.</span>
+    </div>
+    <div class="spin-item">
+      <span class="spin-text">500 leads quentes dentro do ICP chegando toda semana, com o time focado 100% em converter, negociar e bater metas. Previsível, escalável e rentável.</span>
+    </div>
+    <div class="spin-item">
+      <span class="spin-text">Você não precisa resolver mais um problema operacional. Nós assumimos o trabalho pesado de dados e inteligência — você recebe a solução mastigada, pronta para executar.</span>
+    </div>
+    <div class="spin-item">
+      <span class="spin-text">Cada semana sem prospecção estruturada é uma semana de pipeline vazio. Enquanto seu ICP está mapeado e pronto, o relógio corre contra a sua meta.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SINERGIA -->
+<section>
+  <span class="section-tag">06 · A equação</span>
+  <h2 class="section-title">Por que avançar<br><em>agora?</em></h2>
+  <p class="section-sub">Estamos unindo o motor de geração de listas com a inteligência de conversão. Essa sinergia reduz o ciclo de vendas e coloca dinheiro no caixa de forma previsível — preparando o terreno para escalar com marketing digital.</p>
+
+  <div class="synergy-block">
+    <p style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem">A equação da sinergia</p>
+    <div class="synergy-formula">
+      <em>LDR</em> <span>+</span> <em>Assessoria</em> <span>=</span> <em>3x</em>
+    </div>
+    <p class="synergy-sub">Um mais um é igual a três — ou mais. A lista do LDR somada à Assessoria Comercial gera um resultado muito maior e mais lucrativo do que qualquer lista comprada no mercado ou prospecção feita às cegas.</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div style="position:relative;z-index:1;max-width:700px;margin:0 auto">
+    <span class="section-tag" style="display:block;text-align:center">Próximo passo</span>
+    <h2 class="section-title" style="text-align:center;font-size:clamp(3rem,7vw,6rem)">Estamos prontos<br>para <em>começar.</em></h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 3rem">Aguardamos apenas o seu sinal verde para iniciarmos. O ICP está mapeado, o time está pronto e os primeiros 500 leads podem estar na sua mesa ainda essa semana.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/5512996837152" class="btn-primary" style="font-size:1rem;padding:1rem 2.8rem">Fechar negócio</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-label">Nome</div>
+        <div class="contact-val">Renan Nunes</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Cargo</div>
+        <div class="contact-val">Coordenador de Receitas</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">E-mail</div>
+        <div class="contact-val">renan.nunes@v4company.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-val">+55 12 99683-7152</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">V4 Wendling & Co. — Assessoria & LDR</div>
+  <div class="footer-note">Proposta válida por 3 dias · © 2026 · V4 Company — Parceiro Premier Google & Meta</div>
+</footer>
+
+</body>
+</html>
